@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Engine.Editor/Engine.Editor.csproj" />
+  <Project Path="Engine.Rendering.D3D11/Engine.Rendering.D3D11.csproj" />
+  <Project Path="Engine.Rendering/Engine.Rendering.csproj" />
+  <Project Path="Sandbox/Sandbox.csproj" />
+</Solution>
