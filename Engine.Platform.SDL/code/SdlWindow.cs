@@ -1,4 +1,4 @@
-namespace Sandbox;
+namespace Engine.Platform.Sdl;
 
 public sealed unsafe class SdlWindow : IDisposable
 {
@@ -49,6 +49,6 @@ public sealed unsafe class SdlWindow : IDisposable
         }
     }
 
-    internal static string GetSdlError() =>
+    public static string GetSdlError() =>
         Marshal.PtrToStringUTF8((nint)SDL.GetError()) ?? "unknown";
 }

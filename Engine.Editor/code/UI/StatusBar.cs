@@ -5,7 +5,9 @@ namespace Engine.Editor;
 public class StatusBar
 {
     private string _message = "Ready";
+    private string _stats = string.Empty;
     public void SetMessage(string message) => _message = message;
+    public void SetStats(string stats) => _stats = stats;
 
     public void Draw()
     {
@@ -27,6 +29,11 @@ public class StatusBar
         ImGui.Text("GameEngine v0.1.0");
         ImGui.SameLine(); ImGui.TextDisabled("|"); ImGui.SameLine();
         ImGui.Text(_message);
+        if (_stats.Length > 0)
+        {
+            ImGui.SameLine(); ImGui.TextDisabled("|"); ImGui.SameLine();
+            ImGui.TextDisabled(_stats);
+        }
 
         string themeStr = SettingsManager.Current.UseCustomColors ? "Custom" : (SettingsManager.Current.IsDarkTheme ? "Dark" : "Light");
         float textWidth = ImGui.CalcTextSize(themeStr).X;

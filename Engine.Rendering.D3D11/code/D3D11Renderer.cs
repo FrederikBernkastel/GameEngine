@@ -1,4 +1,6 @@
-﻿namespace Engine.Rendering.D3D11;
+﻿using System.Numerics;
+
+namespace Engine.Rendering.D3D11;
 
 public sealed class D3D11Renderer : IRenderer
 {
@@ -17,6 +19,8 @@ public sealed class D3D11Renderer : IRenderer
 
     public ID3D11Device Device => _device;
     public ID3D11DeviceContext Context => _context;
+
+    public Vector4 ClearColor { get; set; } = new(0.2f, 0.3f, 0.4f, 1f);
 
     public void Initialize(nint hwnd, int width, int height)
     {
@@ -62,9 +66,9 @@ public sealed class D3D11Renderer : IRenderer
         _backBufferRtv = _device.CreateRenderTargetView(backBuffer);
     }
 
-    public IRenderTarget CreateRenderTarget(int width, int height)
+    public IRenderTarget CreateRenderTarget(int width, int height, int sampleCount = 1)
     {
-        return new D3D11RenderTarget(_device, width, height);
+        return new D3D11RenderTarget(_device, width, height, sampleCount);
     }
 
     public void SetRenderTarget(IRenderTarget? target)
@@ -89,9 +93,10 @@ public sealed class D3D11Renderer : IRenderer
     {
         if (_currentTarget is D3D11RenderTarget d3dTarget)
         {
-            _context.OMSetRenderTargets(d3dTarget.Rtv);
+            _context.OMSetRenderTargets(d3dTarget.Rtv, d3dTarget.Dsv);
             _context.RSSetViewport(0, 0, d3dTarget.Width, d3dTarget.Height);
-            _context.ClearRenderTargetView(d3dTarget.Rtv, new Color4(0.2f, 0.3f, 0.4f, 1f));
+            _context.ClearRenderTargetView(d3dTarget.Rtv, new Color4(ClearColor.X, ClearColor.Y, ClearColor.Z, ClearColor.W));
+            _context.ClearDepthStencilView(d3dTarget.Dsv, DepthStencilClearFlags.Depth, 1.0f, 0);
         }
         else
         {
@@ -103,7 +108,12 @@ public sealed class D3D11Renderer : IRenderer
 
     public void EndFrame(bool vsync)
     {
-        if (_currentTarget != null) return;
+        if (_currentTarget is D3D11RenderTarget target)
+        {
+            target.Resolve(_context);
+            return;
+        }
+
         _swapChain.Present(vsync ? 1u : 0u, PresentFlags.None);
     }
 

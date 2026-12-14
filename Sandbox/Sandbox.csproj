@@ -14,5 +14,7 @@
     <ProjectReference Include="..\Engine.Rendering\Engine.Rendering.csproj" />
     <ProjectReference Include="..\Engine.Rendering.D3D11\Engine.Rendering.D3D11.csproj" />
     <ProjectReference Include="..\Engine.Editor\Engine.Editor.csproj" />
+    <ProjectReference Include="..\Engine.Platform.SDL\Engine.Platform.SDL.csproj" /> <!-- Новая ссылка -->
+    <ProjectReference Include="..\Engine.Scene\Engine.Scene.csproj" />
   </ItemGroup>
 </Project>

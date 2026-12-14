@@ -1,5 +1,10 @@
-﻿namespace Engine.Editor;
+namespace Engine.Rendering;
 
+/// <summary>
+/// Абстракция слоя ImGui поверх графического API (D3D11).
+/// Перенесена из Engine.Editor в Engine.Rendering, чтобы платформенный слой
+/// (Engine.Platform.Sdl) мог зависеть только от Engine.Rendering.
+/// </summary>
 public interface IImGuiLayer : IDisposable
 {
     void Initialize(nint hwnd, nint d3dDevice, nint d3dContext);
@@ -8,7 +13,6 @@ public interface IImGuiLayer : IDisposable
     void Resize(int width, int height);
     void ShowDemoWindow();
     void PushLargeFont();
-    void PushIconFont(); // Новый метод
     void PopFont();
     void ApplyTheme(bool isDark);
     void ApplyStyle(float windowRounding, float frameRounding);
