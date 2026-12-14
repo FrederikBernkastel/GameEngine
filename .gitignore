@@ -1,0 +1,33 @@
+# Результаты сборки (самое главное)
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.exe
+*.pdb
+*.nupkg
+
+# Настройки IDE (VS Code / Visual Studio / Rider)
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+PROJECT_CONTEXT.md
+*.cmd
+.clinerules/
+
+# Временные и локальные файлы
+*.log
+*.tmp
+*.bak
+project.lock.json
+project.assets.json
+
+#.gitignore
+
+*.ini
+
+*.ttf
